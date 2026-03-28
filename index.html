@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yummy Kitchen Orders</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Nunito', sans-serif; }
+    .title-font { font-family: 'Fredoka', sans-serif; }
+    
+    .cute-bg {
+      background: linear-gradient(135deg, #fff5f5 0%, #fef3c7 50%, #fce7f3 100%);
+      position: relative;
+    }
+    
+    .cute-bg::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(251, 191, 36, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(244, 114, 182, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(167, 139, 250, 0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    
+    .floating-emoji {
+      position: absolute;
+      animation: float 6s ease-in-out infinite;
+      opacity: 0.15;
+      font-size: 3rem;
+      pointer-events: none;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(10deg); }
+    }
+    
+    .card-shadow {
+      box-shadow: 0 10px 40px -10px rgba(251, 146, 60, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+    
+    .order-card {
+      animation: slideIn 0.4s ease-out;
+    }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    
+    .pulse-ring {
+      animation: pulseRing 2s ease-out infinite;
+    }
+    
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+    
+    .cooking-animation {
+      animation: cooking 0.5s ease-in-out infinite alternate;
+    }
+    
+    @keyframes cooking {
+      from { transform: rotate(-5deg) scale(1); }
+      to { transform: rotate(5deg) scale(1.1); }
+    }
+    
+    .btn-bounce:hover {
+      animation: bounce 0.5s ease;
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    .queue-connector {
+      position: relative;
+    }
+    
+    .queue-connector::after {
+      content: '→';
+      position: absolute;
+      right: -30px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2rem;
+      color: #f97316;
+      animation: arrowPulse 1s ease-in-out infinite;
+    }
+    
+    @keyframes arrowPulse {
+      0%, 100% { opacity: 0.5; transform: translateY(-50%) translateX(0); }
+      50% { opacity: 1; transform: translateY(-50%) translateX(5px); }
+    }
+    
+    .status-pending { background: linear-gradient(135deg, #fef3c7, #fde68a); border-color: #f59e0b; }
+    .status-cooking { background: linear-gradient(135deg, #fee2e2, #fecaca); border-color: #ef4444; }
+    .status-ready { background: linear-gradient(135deg, #d1fae5, #a7f3d0); border-color: #10b981; }
+    
+    .menu-item:hover {
+      transform: translateY(-5px) scale(1.02);
+    }
+    
+    .sparkle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #fbbf24;
+      border-radius: 50%;
+      animation: sparkle 1.5s ease-in-out infinite;
+    }
+    
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full cute-bg overflow-auto"><!-- Floating Background Emojis -->
+  <div class="floating-emoji" style="top: 5%; left: 5%; animation-delay: 0s;">
+   🍕
+  </div>
+  <div class="floating-emoji" style="top: 15%; right: 10%; animation-delay: 1s;">
+   🍔
+  </div>
+  <div class="floating-emoji" style="bottom: 20%; left: 8%; animation-delay: 2s;">
+   🍜
+  </div>
+  <div class="floating-emoji" style="bottom: 10%; right: 5%; animation-delay: 0.5s;">
+   🧁
+  </div>
+  <div class="floating-emoji" style="top: 40%; left: 3%; animation-delay: 1.5s;">
+   🍣
+  </div>
+  <div class="floating-emoji" style="top: 60%; right: 3%; animation-delay: 2.5s;">
+   🥗
+  </div>
+  <div class="relative z-10 w-full min-h-full p-4 md:p-8"><!-- Header -->
+   <header class="text-center mb-8">
+    <div class="inline-block relative">
+     <h1 id="restaurant-name" class="title-font text-4xl md:text-5xl font-bold bg-gradient-to-r from-orange-500 via-pink-500 to-purple-500 bg-clip-text text-transparent drop-shadow-sm">Yummy Kitchen</h1>
+     <div class="sparkle" style="top: -5px; right: -10px; animation-delay: 0s;"></div>
+     <div class="sparkle" style="bottom: 0; left: -5px; animation-delay: 0.5s;"></div>
+    </div>
+    <p id="tagline" class="text-lg text-orange-600 mt-2 font-semibold">Producer-Consumer Food Ordering System 🍳</p><!-- Legend -->
+    <div class="flex flex-wrap justify-center gap-4 mt-4 text-sm">
+     <div class="flex items-center gap-2 bg-white/60 px-3 py-1.5 rounded-full"><span class="text-xl">👨‍👩‍👧‍👦</span> <span class="font-semibold text-gray-700">Customers = Producers</span>
+     </div>
+     <div class="flex items-center gap-2 bg-white/60 px-3 py-1.5 rounded-full"><span class="text-xl">👨‍🍳</span> <span class="font-semibold text-gray-700">Kitchen = Consumer</span>
+     </div>
+    </div>
+   </header><!-- Main Content Grid -->
+   <div class="grid lg:grid-cols-3 gap-6 max-w-7xl mx-auto"><!-- Producer Section (Customer Ordering) -->
+    <div class="lg:col-span-1">
+     <div class="bg-white/80 backdrop-blur-sm rounded-3xl p-6 card-shadow border-2 border-orange-200">
+      <div class="flex items-center gap-3 mb-5">
+       <div class="w-12 h-12 bg-gradient-to-br from-orange-400 to-pink-400 rounded-2xl flex items-center justify-center text-2xl shadow-lg">
+        👨‍👩‍👧‍👦
+       </div>
+       <div>
+        <h2 class="title-font text-xl font-bold text-gray-800">Customer Zone</h2>
+        <p class="text-xs text-orange-500 font-semibold">🔺 PRODUCER</p>
+       </div>
+      </div><!-- Customer Name Input -->
+      <div class="mb-4"><label class="block text-sm font-semibold text-gray-600 mb-2">Your Name</label> <input type="text" id="customer-name" placeholder="Enter your name..." class="w-full px-4 py-3 rounded-2xl border-2 border-orange-200 focus:border-orange-400 focus:outline-none bg-orange-50/50 transition-all">
+      </div><!-- Menu Grid -->
+      <p class="text-sm font-semibold text-gray-600 mb-3">Pick Your Food 🍽️</p>
+      <div class="grid grid-cols-2 gap-3" id="menu-grid"><button onclick="addOrder('🍕', 'Pizza')" class="menu-item bg-gradient-to-br from-yellow-100 to-orange-100 p-4 rounded-2xl border-2 border-orange-200 hover:border-orange-400 transition-all duration-300 btn-bounce"> <span class="text-4xl block mb-1">🍕</span> <span class="text-sm font-bold text-gray-700">Pizza</span> </button> <button onclick="addOrder('🍔', 'Burger')" class="menu-item bg-gradient-to-br from-amber-100 to-yellow-100 p-4 rounded-2xl border-2 border-orange-200 hover:border-orange-400 transition-all duration-300 btn-bounce"> <span class="text-4xl block mb-1">🍔</span> <span class="text-sm font-bold text-gray-700">Burger</span> </button> <button onclick="addOrder('🍜', 'Ramen')" class="menu-item bg-gradient-to-br from-red-100 to-pink-100 p-4 rounded-2xl border-2 border-orange-200 hover:border-orange-400 transition-all duration-300 btn-bounce"> <span class="text-4xl block mb-1">🍜</span> <span class="text-sm font-bold text-gray-700">Ramen</span> </button> <button onclick="addOrder('🍣', 'Sushi')" class="menu-item bg-gradient-to-br from-pink-100 to-purple-100 p-4 rounded-2xl border-2 border-orange-200 hover:border-orange-400 transition-all duration-300 btn-bounce"> <span class="text-4xl block mb-1">🍣</span> <span class="text-sm font-bold text-gray-700">Sushi</span> </button> <button onclick="addOrder('🥗', 'Salad')" class="menu-item bg-gradient-to-br from-green-100 to-emerald-100 p-4 rounded-2xl border-2 border-orange-200 hover:border-orange-400 transition-all duration-300 btn-bounce"> <span class="text-4xl block mb-1">🥗</span> <span class="text-sm font-bold text-gray-700">Salad</span> </button> <button onclick="addOrder('🧁', 'Cupcake')" class="menu-item bg-gradient-to-br from-fuchsia-100 to-pink-100 p-4 rounded-2xl border-2 border-orange-200 hover:border-orange-400 transition-all duration-300 btn-bounce"> <span class="text-4xl block mb-1">🧁</span> <span class="text-sm font-bold text-gray-700">Cupcake</span> </button>
+      </div>
+      <div id="order-message" class="mt-4 text-center text-sm font-semibold text-green-600 hidden">
+       ✨ Order placed successfully!
+      </div>
+      <div id="limit-warning" class="mt-4 text-center text-sm font-semibold text-red-500 hidden">
+       ⚠️ Maximum orders reached! Please wait.
+      </div>
+     </div>
+    </div><!-- Queue Section (Buffer) -->
+    <div class="lg:col-span-1">
+     <div class="bg-white/80 backdrop-blur-sm rounded-3xl p-6 card-shadow border-2 border-purple-200 relative">
+      <div class="flex items-center gap-3 mb-5">
+       <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-indigo-400 rounded-2xl flex items-center justify-center text-2xl shadow-lg relative">
+        📋 
+        <div class="absolute inset-0 bg-purple-400 rounded-2xl pulse-ring opacity-30"></div>
+       </div>
+       <div>
+        <h2 class="title-font text-xl font-bold text-gray-800">Order Queue</h2>
+        <p class="text-xs text-purple-500 font-semibold">🔄 BUFFER</p>
+       </div>
+      </div><!-- Queue Stats -->
+      <div class="flex gap-3 mb-4">
+       <div class="flex-1 bg-gradient-to-br from-yellow-100 to-amber-100 rounded-2xl p-3 text-center border border-yellow-200"><span class="text-2xl font-bold text-yellow-600" id="pending-count">0</span>
+        <p class="text-xs font-semibold text-yellow-700">Pending</p>
+       </div>
+       <div class="flex-1 bg-gradient-to-br from-red-100 to-orange-100 rounded-2xl p-3 text-center border border-red-200"><span class="text-2xl font-bold text-red-500" id="cooking-count">0</span>
+        <p class="text-xs font-semibold text-red-600">Cooking</p>
+       </div>
+       <div class="flex-1 bg-gradient-to-br from-green-100 to-emerald-100 rounded-2xl p-3 text-center border border-green-200"><span class="text-2xl font-bold text-green-500" id="ready-count">0</span>
+        <p class="text-xs font-semibold text-green-600">Ready</p>
+       </div>
+      </div><!-- Queue List -->
+      <div class="space-y-3 max-h-80 overflow-y-auto pr-2" id="queue-list">
+       <div class="text-center py-8 text-gray-400"><span class="text-4xl block mb-2">🍽️</span>
+        <p class="text-sm">No orders yet...</p>
+        <p class="text-xs">Place an order to begin!</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- Consumer Section (Kitchen) -->
+    <div class="lg:col-span-1">
+     <div class="bg-white/80 backdrop-blur-sm rounded-3xl p-6 card-shadow border-2 border-green-200">
+      <div class="flex items-center gap-3 mb-5">
+       <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-400 rounded-2xl flex items-center justify-center text-2xl shadow-lg" id="chef-icon">
+        👨‍🍳
+       </div>
+       <div>
+        <h2 class="title-font text-xl font-bold text-gray-800">Kitchen</h2>
+        <p class="text-xs text-green-500 font-semibold">🔻 CONSUMER</p>
+       </div>
+      </div><!-- Kitchen Controls -->
+      <div class="space-y-3 mb-5"><button onclick="processNextOrder()" id="cook-btn" class="w-full bg-gradient-to-r from-green-400 to-emerald-500 text-white font-bold py-4 px-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 btn-bounce flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"> <span class="text-xl">🍳</span> <span>Start Cooking Next Order</span> </button> <button onclick="markOrderReady()" id="ready-btn" class="w-full bg-gradient-to-r from-emerald-400 to-teal-500 text-white font-bold py-4 px-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 btn-bounce flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"> <span class="text-xl">✅</span> <span>Mark Current as Ready</span> </button> <button onclick="serveOrder()" id="serve-btn" class="w-full bg-gradient-to-r from-blue-400 to-indigo-500 text-white font-bold py-4 px-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 btn-bounce flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"> <span class="text-xl">🎉</span> <span>Serve &amp; Complete Order</span> </button>
+      </div><!-- Currently Cooking -->
+      <div class="bg-gradient-to-br from-orange-50 to-yellow-50 rounded-2xl p-4 border-2 border-dashed border-orange-300">
+       <p class="text-xs font-semibold text-orange-500 mb-2">🔥 Currently Processing:</p>
+       <div id="current-order" class="text-center py-4"><span class="text-3xl block mb-1">😴</span>
+        <p class="text-sm text-gray-500">Kitchen is idle</p>
+       </div>
+      </div><!-- Stats -->
+      <div class="mt-4 bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-4 border border-purple-200">
+       <p class="text-xs font-semibold text-purple-500 mb-2">📊 Today's Stats:</p>
+       <div class="flex justify-around text-center">
+        <div><span class="text-2xl font-bold text-purple-600" id="total-served">0</span>
+         <p class="text-xs text-purple-500">Served</p>
+        </div>
+        <div><span class="text-2xl font-bold text-orange-500" id="total-orders">0</span>
+         <p class="text-xs text-orange-500">Total Orders</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Process Flow Diagram -->
+   <div class="mt-8 max-w-4xl mx-auto">
+    <div class="bg-white/70 backdrop-blur-sm rounded-3xl p-6 card-shadow border-2 border-indigo-200">
+     <h3 class="title-font text-xl font-bold text-center text-gray-800 mb-4">🔄 Producer-Consumer Flow</h3>
+     <div class="flex flex-wrap items-center justify-center gap-2 md:gap-4">
+      <div class="flex flex-col items-center">
+       <div class="w-16 h-16 bg-gradient-to-br from-orange-400 to-pink-400 rounded-2xl flex items-center justify-center text-3xl shadow-lg">
+        👨‍👩‍👧‍👦
+       </div>
+       <p class="text-xs font-bold text-orange-500 mt-2">Producer</p>
+      </div>
+      <div class="text-3xl text-orange-400 animate-pulse">
+       →
+      </div>
+      <div class="flex flex-col items-center">
+       <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-indigo-400 rounded-2xl flex items-center justify-center text-3xl shadow-lg">
+        📋
+       </div>
+       <p class="text-xs font-bold text-purple-500 mt-2">Queue</p>
+      </div>
+      <div class="text-3xl text-purple-400 animate-pulse">
+       →
+      </div>
+      <div class="flex flex-col items-center">
+       <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-emerald-400 rounded-2xl flex items-center justify-center text-3xl shadow-lg">
+        👨‍🍳
+       </div>
+       <p class="text-xs font-bold text-green-500 mt-2">Consumer</p>
+      </div>
+      <div class="text-3xl text-green-400 animate-pulse">
+       →
+      </div>
+      <div class="flex flex-col items-center">
+       <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-cyan-400 rounded-2xl flex items-center justify-center text-3xl shadow-lg">
+        🎉
+       </div>
+       <p class="text-xs font-bold text-blue-500 mt-2">Served!</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
